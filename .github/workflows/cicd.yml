@@ -36,7 +36,7 @@ jobs:
       - name: Login to Docker Hub
         uses: docker/login-action@v3
         with:
-          username: ${{secrets.DOCKER_USER_NAME}}
+          email: ${{secrets.DOCKER_USER_EMAIL}}
           password: ${{secrets.DOCKER_USER_PASSWORD}}
 
       # Step 6: Build the Docker image
