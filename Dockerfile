@@ -1,22 +1,21 @@
-#base image 
+# Base image
 FROM node:20-alpine
 
-
-#setting up working directive
+# Setting up working directory
 WORKDIR /app
 
-COPY . .
-
-
+# Copy package files and install dependencies
+COPY package*.json . 
 RUN npm install
 
+# Copy the rest of the application
+COPY . .
 
+# Expose port 5173
 EXPOSE 5173
 
-ENTRYPOINT [ "sleep" ]
-
+# Label the author
 LABEL Author="Subhash"
 
-#CMD [ "10" ]
-
+# Command to run the application
 CMD ["npm", "run", "dev"]
